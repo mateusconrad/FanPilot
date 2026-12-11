@@ -39,6 +39,8 @@ static partial class Diagnose
         finally { board.Shutdown(); }
         sb.AppendLine();
 
+        DescribeEc(sb, root, otherInstance, lang);
+
         sb.AppendLine(T("diag.section.hwmon"));
         var chips = HwmonFiles.Chips(root);
         if (chips.Count == 0) sb.AppendLine("  " + T("diag.none"));
@@ -54,6 +56,28 @@ static partial class Diagnose
         Console.WriteLine(T("diag.nothingChanged"));
         Console.WriteLine(ReportUrl(MachineData.Board));
         return 0;
+    }
+
+    // The embedded controller (item 31): the model, whether FanPilot has a profile for it and can reach the EC. Reads two
+    // registers at most, and none while another FanPilot may be talking to it.
+    static void DescribeEc(StringBuilder sb, string root, bool otherInstance, string lang)
+    {
+        string T(string key, params object[] args) { return new Msg(key, args).In(lang); }
+        var profile = EcProfile.For(root);
+        sb.AppendLine(T("diag.ec.model", "model", EcProfile.ProductName(root) ?? "?", "profile", profile != null ? profile.Id : T("diag.none")));
+        if (profile != null && !otherInstance && !EcProfile.NbfcRunning(root))
+        {
+            try
+            {
+                using (var ec = new PortEc(new DevPort(root)))
+                    sb.AppendLine(T("diag.ec.registers", "target", ec.Read(profile.Target), "actual", ec.Read(profile.Actual)));
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                sb.AppendLine(T("diag.ec.noAccess", "detail", ex.Message));
+            }
+        }
+        sb.AppendLine();
     }
 
     // The sensors and the fan controls; not the alarms, beeps and the like.

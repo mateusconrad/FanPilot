@@ -131,6 +131,11 @@ it shows how to open the port on `ufw` or `firewalld` for the home network only.
 the BIOS when it stops, even after a `kill -9` (`FanPilot --restore-fans`). To build the package yourself, on Linux:
 `sh scripts/package.sh` (the .NET SDK 10 is enough).
 
+**Notebooks:** when the kernel offers no fan control, FanPilot reaches the fan through the embedded controller, only on
+models with a profile measured on the hardware. Today, the **HP EliteBook 840 G3** ([details, in
+Portuguese](docs/NOTEBOOK-HP.md)). It needs Secure Boot off (the kernel locks `/dev/port`) and nbfc-linux stopped; the
+panel shows no RPM.
+
 ## Versions and releases
 
 - **Download:** every version comes out on the [Releases](https://github.com/mateusconrad/FanPilot/releases) page as

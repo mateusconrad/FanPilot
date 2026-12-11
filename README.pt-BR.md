@@ -132,6 +132,10 @@ mostra como abrir a porta no `ufw` ou no `firewalld` só para a rede de casa. O 
 mesmo depois de um `kill -9` (`FanPilot --restore-fans`). Para gerar o pacote você mesmo, no Linux:
 `sh scripts/package.sh` (basta o .NET SDK 10).
 
+**Notebooks:** quando o kernel não oferece o controle do fan, o FanPilot o alcança pelo controlador embutido, só em
+modelos com perfil medido no próprio hardware. Hoje, o **HP EliteBook 840 G3** ([detalhes](docs/NOTEBOOK-HP.md)). Ele
+precisa do Secure Boot desativado (o kernel bloqueia o `/dev/port`) e do nbfc-linux parado; o painel não mostra o RPM.
+
 ## Versões e releases
 
 - **Baixar:** cada versão sai na página [Releases](https://github.com/mateusconrad/FanPilot/releases) como

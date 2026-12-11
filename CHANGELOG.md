@@ -10,6 +10,14 @@ data (`## [0.1.0] - AAAA-MM-DD`), e as notas da release no GitHub são tiradas d
 
 ## [Não lançado]
 
+### Adicionado
+
+- Linux: o fan do notebook HP EliteBook 840 G3, controlado por curva pelo controlador embutido. Ele aparece como
+  "Notebook fan" e volta ao firmware ao encerrar, mesmo depois de um `kill -9`. Só em modelos com perfil medido;
+  o Secure Boot bloqueia o acesso. Limites conhecidos: o acesso por `/dev/port` pode disputar com o kernel
+  (`docs/NOTEBOOK-HP.md`); o limite de 85 °C depende de haver leitura da CPU; o nbfc-linux só é detectado na partida.
+- O `--diagnose` no Linux mostra o modelo do computador e o perfil do controlador embutido.
+
 ## [0.1.0] - 2026-11-04
 
 Primeira versão publicada, como pre-release: parte do que ela faz ainda não foi conferida em todas as placas
